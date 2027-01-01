@@ -54,7 +54,7 @@ module CLI
 
     def strip_title
       stripped = ""
-      @title.each_char do |ch|
+      @title.tr("ÁÉÍÓÖŐÚÜŰ", "áéíóöőúüű").each_char do |ch|
         if ACCENTUATED_LETTERS[ch]
           stripped << ACCENTUATED_LETTERS[ch]
         elsif ch.strip.empty?
